@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №6 — CSS-анімація покемонів</title>
+    <link rel="stylesheet" href="lab6.css">
+</head>
+<body>
+
+    <main class="wrapper">
+        <h1>Подорож покемонів: день і ніч</h1>
+        <p class="subtitle">Чистий CSS: анімація спрайтів, паралакс фону та цикл доби</p>
+
+        <!-- Кнопка Пауза / Старт без JavaScript -->
+        <input type="checkbox" id="pause-toggle" class="pause-checkbox">
+        <label for="pause-toggle" class="pause-btn"></label>
+
+        <!-- Анімована сцена -->
+        <section class="scene" aria-label="Анімована сцена з покемонами">
+            <!-- Зірки (з'являються вночі) -->
+            <div class="stars"></div>
+
+            <!-- Сонце та Місяць -->
+            <div class="sun"></div>
+            <div class="moon"></div>
+
+            <!-- Хмари (паралакс) -->
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+
+            <!-- Чарізард летить у небі -->
+            <div class="charizard">
+                <img src="https://img.pokemondb.net/sprites/black-white/normal/charizard.png" alt="Charizard" referrerpolicy="no-referrer">
+            </div>
+
+            <!-- Задні пагорби та дорога -->
+            <div class="hills"></div>
+            <div class="ground"></div>
+
+            <!-- Перешкода на дорозі -->
+            <div class="rock"></div>
+
+            <!-- Бульбазавр -->
+            <div class="pokemon bulbasaur">
+                <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/bulbasaur.gif" alt="Bulbasaur" referrerpolicy="no-referrer">
+            </div>
+            <div class="shadow shadow-bulbasaur"></div>
+
+            <!-- Пікачу -->
+            <div class="pokemon pikachu">
+                <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu.gif" alt="Pikachu" referrerpolicy="no-referrer">
+            </div>
+            <div class="shadow shadow-pikachu"></div>
+        </section>
+
+        <footer class="footer">
+            <a href="../../index.html">← Назад до списку робіт</a>
+            <span>•</span>
+            <a href="https://pokemondb.net/sprites" target="_blank" rel="noopener">Спрайти: PokemonDB</a>
+        </footer>
+    </main>
+
+</body>
+</html>
