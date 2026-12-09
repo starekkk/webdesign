@@ -1,0 +1,66 @@
+@import "variables";
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.page {
+    min-height: 100vh;
+    font-family: $font-main;
+    background: linear-gradient(180deg, $color-bg 0%, $color-bg-light 100%);
+    color: $color-card;
+    padding: $spacing-lg $spacing-sm;
+    position: relative;
+    overflow-x: hidden;
+
+    &__snow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+            radial-gradient(2px 2px at 15% 20%, rgba(255, 255, 255, 0.7), transparent),
+            radial-gradient(3px 3px at 40% 60%, rgba(255, 255, 255, 0.6), transparent),
+            radial-gradient(2px 2px at 75% 30%, rgba(255, 255, 255, 0.8), transparent),
+            radial-gradient(3px 3px at 88% 75%, rgba(255, 255, 255, 0.5), transparent),
+            radial-gradient(2px 2px at 25% 85%, rgba(255, 255, 255, 0.7), transparent);
+        background-size: 320px 320px;
+        animation: snowfall 12s linear infinite;
+    }
+
+    &__container {
+        position: relative;
+        z-index: 1;
+        max-width: $container-width;
+        margin: 0 auto;
+    }
+
+    &__footer {
+        text-align: center;
+    }
+
+    &__back-link {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 14px;
+
+        &:hover {
+            text-decoration: underline;
+            color: $color-card;
+        }
+    }
+}
+
+@keyframes snowfall {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 0 320px;
+    }
+}
+
+@import "blocks/card";
+@import "blocks/wishes";
+@import "blocks/btn";
