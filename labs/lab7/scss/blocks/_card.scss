@@ -1,0 +1,135 @@
+.card {
+    background-color: $color-card;
+    color: $color-text;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    margin-bottom: $spacing-lg;
+
+    &__header {
+        margin-bottom: $spacing-md;
+    }
+
+    &__badge {
+        display: inline-block;
+        background-color: $color-gold-bg;
+        color: $color-gold;
+        border: 1px solid $color-gold;
+        border-radius: 20px;
+        padding: 4px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__title {
+        font-family: $font-accent;
+        font-size: 46px;
+        line-height: 1.2;
+        color: $color-primary;
+    }
+
+    &__year {
+        color: $color-gold;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $spacing-md;
+        margin-bottom: $spacing-md;
+    }
+
+    &__tree {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__star {
+        color: $color-gold;
+        font-size: 24px;
+        line-height: 1;
+        margin-bottom: -4px;
+    }
+
+    &__layer {
+        width: 0;
+        height: 0;
+        border-left-style: solid;
+        border-right-style: solid;
+        border-bottom-style: solid;
+        border-left-color: transparent;
+        border-right-color: transparent;
+        border-bottom-color: $color-green;
+
+        &--top {
+            border-left-width: 24px;
+            border-right-width: 24px;
+            border-bottom-width: 34px;
+        }
+
+        &--mid {
+            border-left-width: 36px;
+            border-right-width: 36px;
+            border-bottom-width: 44px;
+            margin-top: -12px;
+        }
+
+        &--bottom {
+            border-left-width: 48px;
+            border-right-width: 48px;
+            border-bottom-width: 52px;
+            margin-top: -14px;
+        }
+    }
+
+    &__trunk {
+        width: 18px;
+        height: 22px;
+        background-color: #6d4c41;
+        border-radius: 0 0 4px 4px;
+    }
+
+    &__text {
+        max-width: 600px;
+        font-size: 16px;
+        line-height: 1.7;
+        color: $color-muted;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: $spacing-sm;
+    }
+
+    &__surprise-input {
+        display: none;
+
+        &:checked ~ .card__surprise-box {
+            display: block;
+        }
+    }
+
+    &__surprise-box {
+        display: none;
+        margin-top: $spacing-md;
+        padding: $spacing-sm $spacing-md;
+        background-color: $color-gold-bg;
+        border: 1px dashed $color-gold;
+        border-radius: $radius-md;
+    }
+
+    &__surprise-text {
+        font-size: 15px;
+        font-weight: 600;
+        color: $color-text;
+        line-height: 1.5;
+    }
+}
