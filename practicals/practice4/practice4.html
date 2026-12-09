@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практична робота №4 — Full-Size Клавіатура (CSS Grid)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="practice4.css">
+</head>
+<body>
+
+    <main class="page">
+        <header class="page-header">
+            <h1>Full-Size Keyboard <span>104 Keys • CSS Grid</span></h1>
+            <p class="hint">Наводь курсор, клікай мишкою або натискай клавіші на своїй клавіатурі — кнопки змінюють стан.</p>
+        </header>
+
+        <div class="keyboard-scroll">
+            <section class="keyboard" aria-label="Повнорозмірна клавіатура">
+
+                <!-- ==================== 1. ОСНОВНИЙ БЛОК ==================== -->
+                <div class="section-main">
+                    <!-- Ряд F-клавіш -->
+                    <button type="button" class="key key-accent u-1" data-code="Escape">Esc</button>
+                    <div class="gap-1"></div>
+                    <button type="button" class="key u-1" data-code="F1">F1</button>
+                    <button type="button" class="key u-1" data-code="F2">F2</button>
+                    <button type="button" class="key u-1" data-code="F3">F3</button>
+                    <button type="button" class="key u-1" data-code="F4">F4</button>
+                    <div class="gap-half"></div>
+                    <button type="button" class="key key-mod u-1" data-code="F5">F5</button>
+                    <button type="button" class="key key-mod u-1" data-code="F6">F6</button>
+                    <button type="button" class="key key-mod u-1" data-code="F7">F7</button>
+                    <button type="button" class="key key-mod u-1" data-code="F8">F8</button>
+                    <div class="gap-half"></div>
+                    <button type="button" class="key u-1" data-code="F9">F9</button>
+                    <button type="button" class="key u-1" data-code="F10">F10</button>
+                    <button type="button" class="key u-1" data-code="F11">F11</button>
+                    <button type="button" class="key u-1" data-code="F12">F12</button>
+
+                    <div class="row-spacer"></div>
+
+                    <!-- Цифровий ряд -->
+                    <button type="button" class="key u-1" data-code="Backquote"><span class="sub">~</span><span>`</span></button>
+                    <button type="button" class="key u-1" data-code="Digit1"><span class="sub">!</span><span>1</span></button>
+                    <button type="button" class="key u-1" data-code="Digit2"><span class="sub">@</span><span>2</span></button>
+                    <button type="button" class="key u-1" data-code="Digit3"><span class="sub">#</span><span>3</span></button>
+                    <button type="button" class="key u-1" data-code="Digit4"><span class="sub">$</span><span>4</span></button>
+                    <button type="button" class="key u-1" data-code="Digit5"><span class="sub">%</span><span>5</span></button>
+                    <button type="button" class="key u-1" data-code="Digit6"><span class="sub">^</span><span>6</span></button>
+                    <button type="button" class="key u-1" data-code="Digit7"><span class="sub">&amp;</span><span>7</span></button>
+                    <button type="button" class="key u-1" data-code="Digit8"><span class="sub">*</span><span>8</span></button>
+                    <button type="button" class="key u-1" data-code="Digit9"><span class="sub">(</span><span>9</span></button>
+                    <button type="button" class="key u-1" data-code="Digit0"><span class="sub">)</span><span>0</span></button>
+                    <button type="button" class="key u-1" data-code="Minus"><span class="sub">_</span><span>-</span></button>
+                    <button type="button" class="key u-1" data-code="Equal"><span class="sub">+</span><span>=</span></button>
+                    <button type="button" class="key key-mod u-2" data-code="Backspace">Backspace ⌫</button>
+
+                    <!-- Ряд QWERTY -->
+                    <button type="button" class="key key-mod u-15" data-code="Tab">Tab ⇥</button>
+                    <button type="button" class="key u-1" data-code="KeyQ">Q</button>
+                    <button type="button" class="key u-1" data-code="KeyW">W</button>
+                    <button type="button" class="key u-1" data-code="KeyE">E</button>
+                    <button type="button" class="key u-1" data-code="KeyR">R</button>
+                    <button type="button" class="key u-1" data-code="KeyT">T</button>
+                    <button type="button" class="key u-1" data-code="KeyY">Y</button>
+                    <button type="button" class="key u-1" data-code="KeyU">U</button>
+                    <button type="button" class="key u-1" data-code="KeyI">I</button>
+                    <button type="button" class="key u-1" data-code="KeyO">O</button>
+                    <button type="button" class="key u-1" data-code="KeyP">P</button>
+                    <button type="button" class="key u-1" data-code="BracketLeft"><span class="sub">{</span><span>[</span></button>
+                    <button type="button" class="key u-1" data-code="BracketRight"><span class="sub">}</span><span>]</span></button>
+                    <button type="button" class="key key-mod u-15" data-code="Backslash"><span class="sub">|</span><span>\</span></button>
+
+                    <!-- Ряд ASDF -->
+                    <button type="button" class="key key-mod u-175" data-code="CapsLock" data-toggle="led-caps">Caps Lock</button>
+                    <button type="button" class="key u-1" data-code="KeyA">A</button>
+                    <button type="button" class="key u-1" data-code="KeyS">S</button>
+                    <button type="button" class="key u-1" data-code="KeyD">D</button>
+                    <button type="button" class="key u-1 key-bump" data-code="KeyF">F</button>
+                    <button type="button" class="key u-1" data-code="KeyG">G</button>
+                    <button type="button" class="key u-1" data-code="KeyH">H</button>
+                    <button type="button" class="key u-1 key-bump" data-code="KeyJ">J</button>
+                    <button type="button" class="key u-1" data-code="KeyK">K</button>
+                    <button type="button" class="key u-1" data-code="KeyL">L</button>
+                    <button type="button" class="key u-1" data-code="Semicolon"><span class="sub">:</span><span>;</span></button>
+                    <button type="button" class="key u-1" data-code="Quote"><span class="sub">"</span><span>'</span></button>
+                    <button type="button" class="key key-accent u-225" data-code="Enter">Enter ↵</button>
+
+                    <!-- Ряд ZXCV -->
+                    <button type="button" class="key key-mod u-225" data-code="ShiftLeft">Shift ⇧</button>
+                    <button type="button" class="key u-1" data-code="KeyZ">Z</button>
+                    <button type="button" class="key u-1" data-code="KeyX">X</button>
+                    <button type="button" class="key u-1" data-code="KeyC">C</button>
+                    <button type="button" class="key u-1" data-code="KeyV">V</button>
+                    <button type="button" class="key u-1" data-code="KeyB">B</button>
+                    <button type="button" class="key u-1" data-code="KeyN">N</button>
+                    <button type="button" class="key u-1" data-code="KeyM">M</button>
+                    <button type="button" class="key u-1" data-code="Comma"><span class="sub">&lt;</span><span>,</span></button>
+                    <button type="button" class="key u-1" data-code="Period"><span class="sub">&gt;</span><span>.</span></button>
+                    <button type="button" class="key u-1" data-code="Slash"><span class="sub">?</span><span>/</span></button>
+                    <button type="button" class="key key-mod u-275" data-code="ShiftRight">Shift ⇧</button>
+
+                    <!-- Нижній ряд -->
+                    <button type="button" class="key key-mod u-125" data-code="ControlLeft">Ctrl</button>
+                    <button type="button" class="key key-mod u-125" data-code="MetaLeft">Win</button>
+                    <button type="button" class="key key-mod u-125" data-code="AltLeft">Alt</button>
+                    <button type="button" class="key u-625" data-code="Space">Space</button>
+                    <button type="button" class="key key-mod u-125" data-code="AltRight">Alt Gr</button>
+                    <button type="button" class="key key-mod u-125" data-code="Fn">Fn</button>
+                    <button type="button" class="key key-mod u-125" data-code="ContextMenu">Menu</button>
+                    <button type="button" class="key key-mod u-125" data-code="ControlRight">Ctrl</button>
+                </div>
+
+                <!-- ==================== 2. БЛОК НАВІГАЦІЇ ТА СТРІЛОК ==================== -->
+                <div class="section-nav">
+                    <button type="button" class="key key-mod key-sm" data-code="PrintScreen">PrtSc</button>
+                    <button type="button" class="key key-mod key-sm" data-code="ScrollLock" data-toggle="led-scroll">ScrLk</button>
+                    <button type="button" class="key key-mod key-sm" data-code="Pause">Pause</button>
+
+                    <div class="row-spacer"></div>
+
+                    <button type="button" class="key key-mod key-sm" data-code="Insert">Ins</button>
+                    <button type="button" class="key key-mod key-sm" data-code="Home">Home</button>
+                    <button type="button" class="key key-mod key-sm" data-code="PageUp">PgUp</button>
+
+                    <button type="button" class="key key-mod key-sm" data-code="Delete">Del</button>
+                    <button type="button" class="key key-mod key-sm" data-code="End">End</button>
+                    <button type="button" class="key key-mod key-sm" data-code="PageDown">PgDn</button>
+
+                    <div class="nav-empty-row"></div>
+
+                    <div></div>
+                    <button type="button" class="key key-arrow" data-code="ArrowUp">↑</button>
+                    <div></div>
+
+                    <button type="button" class="key key-arrow" data-code="ArrowLeft">←</button>
+                    <button type="button" class="key key-arrow" data-code="ArrowDown">↓</button>
+                    <button type="button" class="key key-arrow" data-code="ArrowRight">→</button>
+                </div>
+
+                <!-- ==================== 3. ЦИФРОВИЙ БЛОК (NUMPAD) ==================== -->
+                <div class="section-numpad">
+                    <!-- Індикатори -->
+                    <div class="led-panel">
+                        <div class="led-item">
+                            <span class="led on" id="led-num"></span>
+                            <span>NUM</span>
+                        </div>
+                        <div class="led-item">
+                            <span class="led" id="led-caps"></span>
+                            <span>CAPS</span>
+                        </div>
+                        <div class="led-item">
+                            <span class="led" id="led-scroll"></span>
+                            <span>SCRL</span>
+                        </div>
+                    </div>
+
+                    <div class="row-spacer"></div>
+
+                    <button type="button" class="key key-mod key-sm" data-code="NumLock" data-toggle="led-num">Num</button>
+                    <button type="button" class="key key-mod" data-code="NumpadDivide">/</button>
+                    <button type="button" class="key key-mod" data-code="NumpadMultiply">*</button>
+                    <button type="button" class="key key-mod" data-code="NumpadSubtract">-</button>
+
+                    <button type="button" class="key" data-code="Numpad7"><span>7</span><span class="sub-bottom">Home</span></button>
+                    <button type="button" class="key" data-code="Numpad8"><span>8</span><span class="sub-bottom">↑</span></button>
+                    <button type="button" class="key" data-code="Numpad9"><span>9</span><span class="sub-bottom">PgUp</span></button>
+                    <button type="button" class="key key-mod key-tall" data-code="NumpadAdd">+</button>
+
+                    <button type="button" class="key" data-code="Numpad4"><span>4</span><span class="sub-bottom">←</span></button>
+                    <button type="button" class="key key-bump" data-code="Numpad5">5</button>
+                    <button type="button" class="key" data-code="Numpad6"><span>6</span><span class="sub-bottom">→</span></button>
+
+                    <button type="button" class="key" data-code="Numpad1"><span>1</span><span class="sub-bottom">End</span></button>
+                    <button type="button" class="key" data-code="Numpad2"><span>2</span><span class="sub-bottom">↓</span></button>
+                    <button type="button" class="key" data-code="Numpad3"><span>3</span><span class="sub-bottom">PgDn</span></button>
+                    <button type="button" class="key key-accent key-tall" data-code="NumpadEnter">Enter</button>
+
+                    <button type="button" class="key key-wide" data-code="Numpad0"><span>0</span><span class="sub-bottom">Ins</span></button>
+                    <button type="button" class="key" data-code="NumpadDecimal"><span>.</span><span class="sub-bottom">Del</span></button>
+                </div>
+
+            </section>
+        </div>
+
+        <footer class="page-footer">
+            <a href="../../index.html" class="back-link">← Назад до списку робіт</a>
+        </footer>
+    </main>
+
+    <script>
+        // Перемикання індикаторів та стану клавіш при кліку або натисканні фізичної клавіатури
+        document.querySelectorAll('[data-toggle]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const led = document.getElementById(btn.dataset.toggle);
+                if (led) led.classList.toggle('on');
+                btn.classList.toggle('is-toggled');
+            });
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const keyEl = document.querySelector(`.key[data-code="${e.code}"]`);
+            if (keyEl) {
+                keyEl.classList.add('is-pressed');
+                if (keyEl.dataset.toggle) {
+                    const led = document.getElementById(keyEl.dataset.toggle);
+                    if (led) led.classList.toggle('on');
+                }
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const keyEl = document.querySelector(`.key[data-code="${e.code}"]`);
+            if (keyEl) keyEl.classList.remove('is-pressed');
+        });
+    </script>
+
+</body>
+</html>
