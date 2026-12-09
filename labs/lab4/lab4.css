@@ -1,0 +1,229 @@
+/* Лабораторна робота №4: Сторінка планера на CSS Grid */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #111111;
+    padding: clamp(12px, 2vw, 28px);
+}
+
+.planner {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: clamp(16px, 2.5vw, 32px);
+    border: 1px solid #dddddd;
+    display: grid;
+    gap: 16px;
+}
+
+/* ==================== ШАПКА ==================== */
+.planner-header {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr auto;
+    align-items: end;
+    gap: clamp(12px, 2vw, 28px);
+}
+
+.planner-title {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+.header-field {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: 8px;
+    min-width: 0;
+}
+
+.header-field span {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(12px, 1.1vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.header-field input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    border-bottom: 1.5px solid #111111;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    padding: 2px 4px;
+    outline: none;
+    background: transparent;
+}
+
+.header-field input:focus {
+    background-color: #f5f8ff;
+}
+
+.header-checks {
+    display: grid;
+    gap: 4px;
+}
+
+.check-label {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 6px;
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(11px, 1vw, 13px);
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* Чекбокси */
+input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #111111;
+    cursor: pointer;
+}
+
+/* ==================== ОСНОВНА СІТКА (GRID) ==================== */
+.planner-grid {
+    display: grid;
+    grid-template-columns: minmax(190px, 1.1fr) repeat(3, minmax(150px, 1fr));
+    grid-template-rows: repeat(4, minmax(135px, 1fr));
+    grid-template-areas:
+        "todo mon tue wed"
+        "todo mon tue wed"
+        "todo thu fri sat"
+        "todo thu fri sun";
+    background-color: #111111;
+    gap: 1.5px;
+    border: 1.5px solid #111111;
+}
+
+.cell {
+    background-color: #ffffff;
+    padding: clamp(10px, 1.2vw, 16px);
+    min-width: 0;
+}
+
+/* Прив'язка областей сітки */
+.todo-cell { grid-area: todo; }
+.day-mon   { grid-area: mon; }
+.day-tue   { grid-area: tue; }
+.day-wed   { grid-area: wed; }
+.day-thu   { grid-area: thu; }
+.day-fri   { grid-area: fri; }
+.day-sat   { grid-area: sat; }
+.day-sun   { grid-area: sun; }
+
+/* ==================== КОЛОНКА TO DO ==================== */
+.todo-cell {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+}
+
+.todo-main-title {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.todo-group {
+    display: grid;
+    gap: 6px;
+}
+
+.todo-subtitle {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(12px, 1.1vw, 14px);
+    font-weight: 600;
+    letter-spacing: 0.6px;
+}
+
+.todo-list {
+    display: grid;
+    gap: 6px;
+}
+
+.todo-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 7px;
+}
+
+.todo-row input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    border-bottom: 1px solid #999999;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    padding: 2px 3px;
+    outline: none;
+    background: transparent;
+}
+
+.todo-row input[type="text"]:focus {
+    border-bottom-color: #111111;
+    background-color: #f5f8ff;
+}
+
+/* ==================== БЛОКИ ДНІВ ТИЖНЯ ==================== */
+.day-cell {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 8px;
+}
+
+.day-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.day-header h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(15px, 1.4vw, 19px);
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.day-cell textarea {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #222222;
+    background: transparent;
+}
+
+.day-cell textarea::placeholder {
+    color: #cccccc;
+}
+
+.day-cell textarea:focus {
+    background-color: #fafafa;
+}
