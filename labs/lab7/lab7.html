@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №7 — Новорічна листівка (БЕМ + SCSS)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="page">
+
+    <div class="page__snow" aria-hidden="true"></div>
+
+    <main class="page__container">
+        <!-- Блок новорічної листівки -->
+        <article class="card">
+            <header class="card__header">
+                <span class="card__badge">Святкова листівка</span>
+                <h1 class="card__title">З Новим <span class="card__year">2027</span> роком!</h1>
+            </header>
+
+            <div class="card__body">
+                <!-- Новорічна ялинка на чистому CSS -->
+                <div class="card__tree" aria-hidden="true">
+                    <div class="card__star">★</div>
+                    <div class="card__layer card__layer--top"></div>
+                    <div class="card__layer card__layer--mid"></div>
+                    <div class="card__layer card__layer--bottom"></div>
+                    <div class="card__trunk"></div>
+                </div>
+
+                <p class="card__text">
+                    Нехай прийдешній рік принесе мир, тепло в оселю, натхнення для нових проєктів
+                    та здійснення найзаповітніших мрій. Хай поруч завжди будуть рідні люди,
+                    а кожен день дарує приводи для щирої усмішки!
+                </p>
+            </div>
+
+            <!-- Перемикач прихованого побажання без JS -->
+            <input type="checkbox" id="surprise" class="card__surprise-input">
+
+            <div class="card__actions">
+                <label for="surprise" class="btn btn--primary">Відкрити таємне побажання</label>
+                <a href="#wishes" class="btn btn--outline">Головні побажання</a>
+            </div>
+
+            <div class="card__surprise-box">
+                <p class="card__surprise-text">
+                    ✨ Бажаємо, щоб у 2027 році всі дедлайни закривалися легко, код компілювався з першого разу,
+                    а поруч завжди було місце для затишного відпочинку! ✨
+                </p>
+            </div>
+        </article>
+
+        <!-- Блок побажань -->
+        <section class="wishes" id="wishes">
+            <h2 class="wishes__title">Що нехай обов'язково збудеться</h2>
+
+            <div class="wishes__grid">
+                <div class="wishes__item">
+                    <div class="wishes__icon">❄️</div>
+                    <h3 class="wishes__heading">Спокій і затишок</h3>
+                    <p class="wishes__text">Теплих вечорів, гармонії в душі та мирного неба щодня.</p>
+                </div>
+
+                <div class="wishes__item wishes__item--accent">
+                    <div class="wishes__icon">🎁</div>
+                    <h3 class="wishes__heading">Нові перемоги</h3>
+                    <p class="wishes__text">Сміливих ідей, легкого навчання та успіхів у всіх починаннях.</p>
+                </div>
+
+                <div class="wishes__item">
+                    <div class="wishes__icon">🎄</div>
+                    <h3 class="wishes__heading">Щирі емоції</h3>
+                    <p class="wishes__text">Яскравих подорожей, добрих новин і приємних несподіванок.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="page__footer">
+            <a href="../../index.html" class="page__back-link">← Назад до списку робіт</a>
+        </footer>
+    </main>
+
+</body>
+</html>
