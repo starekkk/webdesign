@@ -1,0 +1,52 @@
+.wishes {
+    margin-bottom: $spacing-lg;
+
+    &__title {
+        text-align: center;
+        font-size: 22px;
+        font-weight: 700;
+        color: $color-card;
+        margin-bottom: $spacing-md;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: $spacing-md;
+
+        @media (max-width: 700px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__item {
+        background-color: $color-card;
+        color: $color-text;
+        border-radius: $radius-md;
+        padding: $spacing-md;
+        text-align: center;
+        border: 2px solid transparent;
+
+        &--accent {
+            background-color: $color-gold-bg;
+            border-color: $color-gold;
+        }
+    }
+
+    &__icon {
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+
+    &__heading {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    &__text {
+        font-size: 14px;
+        line-height: 1.5;
+        color: $color-muted;
+    }
+}
