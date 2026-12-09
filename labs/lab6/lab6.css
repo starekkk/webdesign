@@ -1,0 +1,406 @@
+/* Лабораторна робота №6: CSS-анімація спрайтів Покемонів та фону */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #18202c;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 860px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+/* ==================== КНОПКА ПАУЗИ (ЧИСТИЙ CSS) ==================== */
+.pause-checkbox {
+    display: none;
+}
+
+.pause-btn {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 8px 18px;
+    background-color: #ef4444;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+}
+
+.pause-btn:hover {
+    background-color: #dc2626;
+}
+
+.pause-btn::after {
+    content: "⏸ Пауза";
+}
+
+.pause-checkbox:checked + .pause-btn {
+    background-color: #22c55e;
+}
+
+.pause-checkbox:checked + .pause-btn::after {
+    content: "▶ Продовжити";
+}
+
+.pause-checkbox:checked ~ .scene,
+.pause-checkbox:checked ~ .scene * {
+    animation-play-state: paused;
+}
+
+/* ==================== СЦЕНА ТА НЕБО ==================== */
+.scene {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    border: 4px solid #334155;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #6ec6ff;
+    animation: sky-cycle 24s linear infinite;
+}
+
+@keyframes sky-cycle {
+    0%   { background-color: #6ec6ff; }
+    35%  { background-color: #4aa8f0; }
+    50%  { background-color: #f97316; }
+    65%  { background-color: #161d3a; }
+    85%  { background-color: #1e2952; }
+    100% { background-color: #6ec6ff; }
+}
+
+/* ==================== ЗІРКИ ==================== */
+.stars {
+    position: absolute;
+    inset: 0 0 140px 0;
+    background-image:
+        radial-gradient(2px 2px at 12% 20%, #ffffff, transparent),
+        radial-gradient(2px 2px at 28% 35%, #ffffff, transparent),
+        radial-gradient(2px 2px at 46% 18%, #ffffff, transparent),
+        radial-gradient(2px 2px at 65% 28%, #ffffff, transparent),
+        radial-gradient(2px 2px at 80% 15%, #ffffff, transparent),
+        radial-gradient(2px 2px at 90% 40%, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 38% 55%, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 72% 48%, #ffffff, transparent);
+    opacity: 0;
+    animation: stars-cycle 24s linear infinite;
+}
+
+@keyframes stars-cycle {
+    0%, 52%  { opacity: 0; }
+    65%, 86% { opacity: 0.95; }
+    100%     { opacity: 0; }
+}
+
+/* ==================== СОНЦЕ ТА МІСЯЦЬ ==================== */
+.sun,
+.moon {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+}
+
+.sun {
+    background-color: #fde047;
+    box-shadow: 0 0 25px #facc15;
+    animation: sun-path 24s linear infinite;
+}
+
+.moon {
+    background-color: #e2e8f0;
+    box-shadow: 0 0 18px #cbd5e1;
+    animation: moon-path 24s linear infinite;
+}
+
+@keyframes sun-path {
+    0%   { left: -60px; top: 180px; opacity: 1; }
+    25%  { left: 45%;   top: 35px;  opacity: 1; }
+    52%  { left: 102%;  top: 190px; opacity: 0.8; }
+    55%  { opacity: 0; }
+    100% { left: -60px; top: 180px; opacity: 0; }
+}
+
+@keyframes moon-path {
+    0%, 52% { left: -60px; top: 180px; opacity: 0; }
+    58%     { left: 10%;   top: 120px; opacity: 1; }
+    75%     { left: 50%;   top: 40px;  opacity: 1; }
+    95%     { left: 95%;   top: 160px; opacity: 1; }
+    100%    { left: 105%;  top: 190px; opacity: 0; }
+}
+
+/* ==================== ХМАРИ (ПАРАЛАКС) ==================== */
+.cloud {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 40px;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background-color: inherit;
+    border-radius: 50%;
+}
+
+.cloud-1 {
+    width: 110px;
+    height: 34px;
+    top: 52px;
+    animation: cloud-move 18s linear infinite;
+}
+.cloud-1::before { width: 46px; height: 46px; top: -22px; left: 18px; }
+.cloud-1::after  { width: 36px; height: 36px; top: -15px; right: 18px; }
+
+.cloud-2 {
+    width: 80px;
+    height: 26px;
+    top: 112px;
+    opacity: 0.75;
+    animation: cloud-move 26s linear infinite -10s;
+}
+.cloud-2::before { width: 34px; height: 34px; top: -16px; left: 14px; }
+.cloud-2::after  { width: 28px; height: 28px; top: -12px; right: 12px; }
+
+.cloud-3 {
+    width: 95px;
+    height: 30px;
+    top: 80px;
+    opacity: 0.8;
+    animation: cloud-move 21s linear infinite -5s;
+}
+.cloud-3::before { width: 40px; height: 40px; top: -18px; left: 16px; }
+.cloud-3::after  { width: 30px; height: 30px; top: -13px; right: 16px; }
+
+@keyframes cloud-move {
+    0%   { left: 105%; }
+    100% { left: -140px; }
+}
+
+/* ==================== ПАГОРБИ ТА ДОРОГА (BACKGROUND-POSITION) ==================== */
+.hills {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 92px;
+    height: 70px;
+    background-image: radial-gradient(circle at 50% 100%, #3b7a57 62%, transparent 63%);
+    background-size: 180px 70px;
+    background-repeat: repeat-x;
+    animation: scroll-bg 10s linear infinite;
+}
+
+.ground {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 96px;
+    background-color: #7c5c3e;
+    border-top: 18px solid #4caf50;
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0 42px,
+        rgba(0, 0, 0, 0.14) 42px 58px
+    );
+    background-size: 100px 100%;
+    animation: scroll-ground 1.2s linear infinite;
+}
+
+@keyframes scroll-bg {
+    from { background-position: 0 0; }
+    to   { background-position: -180px 0; }
+}
+
+@keyframes scroll-ground {
+    from { background-position: 0 0; }
+    to   { background-position: -100px 0; }
+}
+
+/* ==================== ПЕРЕШКОДА ==================== */
+.rock {
+    position: absolute;
+    bottom: 72px;
+    width: 34px;
+    height: 26px;
+    background-color: #64748b;
+    border: 3px solid #334155;
+    border-radius: 16px 18px 6px 6px;
+    animation: rock-move 4s linear infinite;
+}
+
+@keyframes rock-move {
+    0%   { left: 105%; }
+    100% { left: -15%; }
+}
+
+/* ==================== ПОКЕМОНИ (СПРАЙТИ + CSS-АНІМАЦІЯ) ==================== */
+.pokemon {
+    position: absolute;
+    bottom: 72px;
+    z-index: 5;
+}
+
+.pokemon img {
+    display: block;
+    image-rendering: pixelated;
+    /* Спрайти PokemonDB дивляться вліво, розвертаємо їх праворуч */
+    transform: scaleX(-1);
+}
+
+/* Пікачу біжить та перестрибує камінь */
+.pikachu {
+    left: 32%;
+    animation: pikachu-jump 4s linear infinite;
+}
+
+.pikachu img {
+    width: 78px;
+    height: auto;
+}
+
+@keyframes pikachu-jump {
+    0%, 10%, 20%, 30%, 40%, 48%, 74%, 84%, 94%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    5%, 15%, 25%, 35%, 44%, 79%, 89% {
+        transform: translateY(-7px) rotate(2deg);
+    }
+    54% {
+        transform: translateY(-60px) rotate(-8deg);
+    }
+    61% {
+        transform: translateY(-96px) rotate(-4deg);
+    }
+    68% {
+        transform: translateY(-54px) rotate(6deg);
+    }
+}
+
+/* Бульбазавр біжить позаду й також перестрибує камінь */
+.bulbasaur {
+    left: 12%;
+    animation: bulbasaur-jump 4s linear infinite;
+}
+
+.bulbasaur img {
+    width: 72px;
+    height: auto;
+}
+
+@keyframes bulbasaur-jump {
+    0%, 12%, 24%, 36%, 48%, 60%, 66%, 90%, 100% {
+        transform: translateY(0);
+    }
+    6%, 18%, 30%, 42%, 54%, 95% {
+        transform: translateY(-6px);
+    }
+    72% {
+        transform: translateY(-55px) rotate(-6deg);
+    }
+    78% {
+        transform: translateY(-88px) rotate(0deg);
+    }
+    84% {
+        transform: translateY(-45px) rotate(6deg);
+    }
+}
+
+/* Тіні під покемонами зменшуються під час стрибка */
+.shadow {
+    position: absolute;
+    bottom: 66px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.35);
+    z-index: 4;
+}
+
+.shadow-pikachu {
+    left: calc(32% + 14px);
+    width: 50px;
+    animation: shadow-pikachu-anim 4s linear infinite;
+}
+
+.shadow-bulbasaur {
+    left: calc(12% + 12px);
+    width: 48px;
+    animation: shadow-bulbasaur-anim 4s linear infinite;
+}
+
+@keyframes shadow-pikachu-anim {
+    0%, 48%, 74%, 100% { transform: scale(1); opacity: 0.35; }
+    61%                { transform: scale(0.45); opacity: 0.15; }
+}
+
+@keyframes shadow-bulbasaur-anim {
+    0%, 66%, 90%, 100% { transform: scale(1); opacity: 0.35; }
+    78%                { transform: scale(0.45); opacity: 0.15; }
+}
+
+/* Чарізард пролітає в небі */
+.charizard {
+    position: absolute;
+    top: 75px;
+    z-index: 3;
+    animation: charizard-fly 11s linear infinite;
+}
+
+.charizard img {
+    width: 96px;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+@keyframes charizard-fly {
+    0%   { left: 106%; transform: translateY(0); }
+    25%  { transform: translateY(-20px); }
+    50%  { transform: translateY(10px); }
+    75%  { transform: translateY(-16px); }
+    100% { left: -120px; transform: translateY(0); }
+}
+
+/* ==================== ФУТЕР ==================== */
+.footer {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #94a3b8;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
