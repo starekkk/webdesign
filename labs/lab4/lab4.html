@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 — Weekly Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lab4.css">
+</head>
+<body>
+
+    <div class="planner">
+        <!-- Верхня шапка планера -->
+        <header class="planner-header">
+            <h1 class="planner-title">WEEKLY PLAN</h1>
+
+            <label class="header-field">
+                <span>WEEK OF</span>
+                <input type="text" aria-label="Week of">
+            </label>
+
+            <label class="header-field">
+                <span>HEALTHY HABIT</span>
+                <input type="text" aria-label="Healthy habit">
+            </label>
+
+            <div class="header-checks">
+                <label class="check-label">
+                    <input type="checkbox">
+                    <span>ROCKED IT</span>
+                </label>
+                <label class="check-label">
+                    <input type="checkbox">
+                    <span>ROOM FOR IMPROVEMENT</span>
+                </label>
+            </div>
+        </header>
+
+        <!-- Основна сітка планера -->
+        <main class="planner-grid">
+
+            <!-- Ліва колонка TO DO -->
+            <aside class="cell todo-cell">
+                <h2 class="todo-main-title">TO DO</h2>
+
+                <section class="todo-group">
+                    <h3 class="todo-subtitle">TOP 3 GOALS</h3>
+                    <div class="todo-list">
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                    </div>
+                </section>
+
+                <section class="todo-group">
+                    <h3 class="todo-subtitle">EVERYTHING ELSE</h3>
+                    <div class="todo-list">
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                    </div>
+                </section>
+
+                <section class="todo-group">
+                    <h3 class="todo-subtitle">NEXT WEEK</h3>
+                    <div class="todo-list">
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                        <div class="todo-row"><input type="checkbox"><input type="text"></div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Дні тижня -->
+            <section class="cell day-cell day-mon">
+                <div class="day-header">
+                    <h2>MONDAY</h2>
+                    <input type="checkbox" aria-label="Monday completed">
+                </div>
+                <textarea placeholder="Заплановані справи..."></textarea>
+            </section>
+
+            <section class="cell day-cell day-tue">
+                <div class="day-header">
+                    <h2>TUESDAY</h2>
+                    <input type="checkbox" aria-label="Tuesday completed">
+                </div>
+                <textarea placeholder="Заплановані справи..."></textarea>
+            </section>
+
+            <section class="cell day-cell day-wed">
+                <div class="day-header">
+                    <h2>WEDNESDAY</h2>
+                    <input type="checkbox" aria-label="Wednesday completed">
+                </div>
+                <textarea placeholder="Заплановані справи..."></textarea>
+            </section>
+
+            <section class="cell day-cell day-thu">
+                <div class="day-header">
+                    <h2>THURSDAY</h2>
+                    <input type="checkbox" aria-label="Thursday completed">
+                </div>
+                <textarea placeholder="Заплановані справи..."></textarea>
+            </section>
+
+            <section class="cell day-cell day-fri">
+                <div class="day-header">
+                    <h2>FRIDAY</h2>
+                    <input type="checkbox" aria-label="Friday completed">
+                </div>
+                <textarea placeholder="Заплановані справи..."></textarea>
+            </section>
+
+            <section class="cell day-cell day-sat">
+                <div class="day-header">
+                    <h2>SATURDAY</h2>
+                    <input type="checkbox" aria-label="Saturday completed">
+                </div>
+                <textarea placeholder="Плани на суботу..."></textarea>
+            </section>
+
+            <section class="cell day-cell day-sun">
+                <div class="day-header">
+                    <h2>SUNDAY</h2>
+                    <input type="checkbox" aria-label="Sunday completed">
+                </div>
+                <textarea placeholder="Плани на неділю..."></textarea>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
