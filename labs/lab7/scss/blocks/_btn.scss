@@ -1,0 +1,32 @@
+.btn {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: $radius-md;
+    font-family: $font-main;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background-color 0.2s, color 0.2s;
+
+    &--primary {
+        background-color: $color-primary;
+        color: $color-card;
+
+        &:hover {
+            background-color: $color-primary-hover;
+        }
+    }
+
+    &--outline {
+        background-color: transparent;
+        border-color: $color-primary;
+        color: $color-primary;
+
+        &:hover {
+            background-color: $color-primary;
+            color: $color-card;
+        }
+    }
+}
